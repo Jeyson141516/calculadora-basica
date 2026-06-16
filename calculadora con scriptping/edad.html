@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculador de Edad</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+        }
+        input[type="date"] {
+            width: 80%;
+            padding: 8px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .btn-back {
+            background-color: #6c757d;
+            margin-top: 15px;
+        }
+        .btn-back:hover {
+            background-color: #5a6268;
+        }
+        #resultadoEdad {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Cálculo de Edad</h2>
+    <p>Selecciona tu fecha de nacimiento:</p>
+    
+    <input type="date" id="fechaNacimiento">
+    
+    <button onclick="obtenerEdad()">Calcular Edad</button>
+    
+    <div id="resultadoEdad">-</div>
+    
+    <button class="btn-back" onclick="window.location.href='index.html'">Volver a la Calculadora</button>
+</div>
+
+<script>
+    // Función encargada de validar la entrada y realizar las operaciones de fechas
+function obtenerEdad() {
+    const inputFecha = document.getElementById('fechaNacimiento').value; // [cite: 29]
+    const displayEdad = document.getElementById('resultadoEdad'); // [cite: 29]
+
+    if (inputFecha === "") { // [cite: 31, 63]
+        alert("Por favor, seleccione una fecha válida.");
+        return;
+    }
+
+    // 1. Convertir las fechas a milisegundos
+    const fechaNac = new Date(inputFecha);
+    const fechaActual = new Date();
+
+    // 2. Calcular la diferencia absoluta en milisegundos
+    const diferenciaMilisegundos = fechaActual - fechaNac;
+
+    // 3. Dividir entre los milisegundos que tiene un año promedio (365.25 días)
+    // Pasos: milisegundos * segundos * minutos * horas * días
+    const milisegundosPorAnio = 1000 * 60 * 60 * 24 * 365.25;
+    
+    // 4. Redondear hacia abajo con Math.floor para obtener los años cumplidos
+    const edad = Math.floor(diferenciaMilisegundos / milisegundosPorAnio);
+
+    // Validar si es una fecha coherente
+    if (edad < 0) { // [cite: 63]
+        displayEdad.innerText = "La fecha no puede ser futura."; // [cite: 29]
+    } else {
+        displayEdad.innerText = "Tienes " + edad + " años."; // [cite: 29]
+    }
+}
+</script>
+
+</body>
+</html>

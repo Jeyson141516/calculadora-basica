@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Básica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+        }
+        input[type="number"] {
+            width: 80%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .grid-operators {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        button {
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .btn-nav {
+            background-color: #28a745;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .btn-nav:hover {
+            background-color: #218838;
+        }
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora Básica</h2>
+    
+    <input type="number" id="num1" placeholder="Número 1">
+    <input type="number" id="num2" placeholder="Número 2 (si aplica)">
+    
+    <div class="grid-operators">
+        <!-- en cada boton  de click llamamos a la funcion calcular donde esta definida 
+         una variable operacion que indicara el caso que este en el menu
+         y dentro de cada caso hay una etiquetal por la cual se llama-->
+        <button onclick="calcular('suma')">+</button>  
+        <button onclick="calcular('resta')">-</button>
+        <button onclick="calcular('multiplicar')">×</button>
+        <button onclick="calcular('dividir')">/</button>
+        <button onclick="calcular('potencia')">xʸ</button>
+        <button onclick="calcular('factorial')">x!</button>
+    </div>
+
+    <div id="resultado">Resultado: -</div>
+
+    <button class="btn-nav" onclick="window.location.href='edad.html'">Calcular Edad</button>
+</div>
+
+<script>
+    // Función tradicional para gestionar el flujo de la calculadora
+    function calcular(operacion) {
+        // Acceder a los elementos del DOM y extraer sus valores primitivos (number)
+        const n1 = parseFloat(document.getElementById('num1').value);
+        const n2 = parseFloat(document.getElementById('num2').value);
+        const display = document.getElementById('resultado');
+
+        // Validación básica de campos obligatorios para el primer operando
+        if (isNaN(n1)) {
+            alert("Por favor, ingrese al menos el primer número.");
+            return;
+        }
+
+        let res = 0;
+
+        // Estructura de control condicional múltiple (switch) para determinar la operación
+        switch (operacion) {
+            case 'suma':
+                if (isNaN(n2)) return alert("Requiere el segundo número.");
+                res = n1 + n2; // Operador aritmético +
+                break;
+            case 'resta':
+                if (isNaN(n2)) return alert("Requiere el segundo número.");
+                res = n1 - n2; // Operador aritmético -
+                break;
+            case 'multiplicar':
+                if (isNaN(n2)) return alert("Requiere el segundo número.");
+                res = n1 * n2; // Operador aritmético *
+                break;
+            case 'dividir':
+                if (isNaN(n2)) return alert("Requiere el segundo número.");
+                if (n2 === 0) return alert("No se puede dividir entre cero."); // Comparación estricta
+                res = n1 / n2; // Operador aritmético /
+                break;
+            case 'potencia':
+                if (isNaN(n2)) return alert("Requiere el segundo número (exponente).");
+                res = Math.pow(n1, n2);
+                break;
+            case 'factorial':
+                if (n1 < 0 || !Number.isInteger(n1)) {
+                    return alert("El factorial solo se define para enteros no negativos.");
+                }
+                res = calcularFactorial(n1);
+                break;
+        }
+
+        // Modificar el texto interno del elemento del DOM de manera dinámica
+        display.innerText = "Resultado: " + res;
+    }
+
+    // Función flecha y bucle 'for' para calcular el factorial de un número entero
+    const calcularFactorial = (num) => {
+        let resultado = 1;
+        for (let i = 1; i <= num; i++) {
+            resultado *= i; // Multiplicación acumulativa
+        }
+        return resultado;
+    };
+</script>
+
+</body>
+</html>
